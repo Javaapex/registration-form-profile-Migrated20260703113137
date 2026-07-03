@@ -1,0 +1,174 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_profile_plus_llm",
+    "llmEnhanced": true,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 4,
+    "uiRoutesDetected": 4,
+    "pagesAnalyzed": 4,
+    "message": "Generated from deep source analysis: 4 API endpoint(s), 4 UI route(s), 4 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "coverageAnalysis": {
+      "existingTestsAnalyzed": 0,
+      "coveredEndpoints": [],
+      "coveredFlows": [],
+      "flowGaps": [
+        "login",
+        "register",
+        "invalid_login",
+        "protected",
+        "status_400",
+        "status_401",
+        "status_403",
+        "status_422"
+      ],
+      "duplicateEndpointTestsSkipped": 0
+    },
+    "llmProvider": "groq",
+    "llmAddedTests": 8,
+    "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+  },
+  "tests": [
+    {
+      "name": "POST /api/users/register returns success (UserController)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "POST",
+      "path": "/api/users/register",
+      "expectedStatus": 200,
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "POST /api/users/login returns success (UserController)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "POST",
+      "path": "/api/users/login",
+      "expectedStatus": 200,
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "GET /api/users/profile/{email} returns success (UserController)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/profile/{email}",
+      "expectedStatus": 200,
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "GET /api/users/colleagues/{email} returns success (UserController)",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/colleagues/{email}",
+      "expectedStatus": 200,
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "Spring Boot actuator health endpoint responds",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/actuator/health",
+      "expectedStatus": 200,
+      "source_file": "auto-configured",
+      "controller": "SpringBootActuator",
+      "already_covered": false
+    },
+    {
+      "name": "Spring Boot application context loads (com.example.registrationprofile)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/",
+      "expectedStatus": 200,
+      "source_file": "SpringBootApplication",
+      "controller": "com.example.registrationprofile",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: POST /api/users/register returns 2xx (UserController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/api/users/register",
+      "expectedStatus": 200,
+      "method": "POST",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: POST /api/users/login returns 2xx (UserController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/api/users/login",
+      "expectedStatus": 200,
+      "method": "POST",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: GET /api/users/profile/{email} returns 2xx (UserController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/api/users/profile/{email}",
+      "expectedStatus": 200,
+      "method": "GET",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "MockMVC: GET /api/users/colleagues/{email} returns 2xx (UserController)",
+      "tool": "MOCK_MVC",
+      "type": "mvc",
+      "path": "/api/users/colleagues/{email}",
+      "expectedStatus": 200,
+      "method": "GET",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "already_covered": false
+    },
+    {
+      "name": "Get user profile with valid email",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/profile/johndoe@example.com",
+      "expectedStatus": 200
+    },
+    {
+      "name": "Get user profile with invalid email",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/profile/invalid",
+      "expectedStatus": 404
+    },
+    {
+      "name": "Get colleagues with valid email",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/colleagues/johndoe@example.com",
+      "expectedStatus": 200
+    },
+    {
+      "name": "Get colleagues with invalid email",
+      "tool": "REST_ASSURED",
+      "type": "api",
+      "method": "GET",
+      "path": "/api/users/colleagues/invalid",
+      "expectedStatus": 404
+    }
+  ]
+}

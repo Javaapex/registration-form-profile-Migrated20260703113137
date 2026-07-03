@@ -1,0 +1,449 @@
+{
+  "jobId": "default",
+  "status": "ready",
+  "applicationProfile": {
+    "applicationType": "SPRING_BOOT_REST_API",
+    "frameworkSignals": {
+      "springBoot": true,
+      "restController": true,
+      "mvcController": false,
+      "uiFramework": "REACT",
+      "hasUi": true,
+      "backendServesUi": false,
+      "frontendDecoupled": true,
+      "hasBackend": true,
+      "springBackend": true,
+      "nonSpringBackend": false,
+      "hasAuth": true,
+      "hasExistingTests": false,
+      "legacyEnterprise": false,
+      "openApiSpec": null,
+      "springBootPackage": "com.example.registrationprofile"
+    },
+    "recommendedFunctionalTools": [
+      "MOCK_MVC",
+      "REST_ASSURED"
+    ],
+    "eligibleFunctionalTools": [
+      "MOCK_MVC",
+      "REST_ASSURED"
+    ],
+    "endpoints": [
+      {
+        "method": "POST",
+        "path": "/api/users/register",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/login",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/profile/{email}",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "rest_api"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users/colleagues/{email}",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "route_type": "rest_api"
+      }
+    ],
+    "uiRoutes": [
+      {
+        "route": "/",
+        "source_file": "App.jsx",
+        "page_type": "spa_route",
+        "component": "Navigate"
+      },
+      {
+        "route": "/login",
+        "source_file": "App.jsx",
+        "page_type": "spa_route",
+        "component": "Login"
+      },
+      {
+        "route": "/profile",
+        "source_file": "App.jsx",
+        "page_type": "spa_route",
+        "component": "ProtectedRoute"
+      },
+      {
+        "route": "/register",
+        "source_file": "App.jsx",
+        "page_type": "spa_route",
+        "component": "Register"
+      }
+    ],
+    "runtime": {
+      "requiresServerStartup": true,
+      "defaultPort": 8080,
+      "allocatedPort": 50320,
+      "baseUrl": "http://localhost:50320"
+    },
+    "_existing_tests_for_validation": {
+      "MOCK_MVC": [
+        "src/test/java/com/example/registrationprofile/ApiResponseTest.java",
+        "src/test/java/com/example/registrationprofile/ApplicationTest.java",
+        "src/test/java/com/example/registrationprofile/LoginRequestTest.java",
+        "src/test/java/com/example/registrationprofile/MigrationSmokeTest.java",
+        "src/test/java/com/example/registrationprofile/UserProfileResponseTest.java",
+        "src/test/java/com/example/registrationprofile/UserServiceTest.java",
+        "src/test/java/com/example/registrationprofile/UserTest.java"
+      ]
+    },
+    "existingTestCoverage": {
+      "byTool": {
+        "MOCK_MVC": 7
+      },
+      "filesAnalyzed": 0,
+      "coveredEndpoints": [],
+      "coveredPaths": [],
+      "coveredFlows": []
+    }
+  },
+  "testPlan": {
+    "strategy": "source_analyzed_functional_tests",
+    "planning": {
+      "mode": "deterministic_profile_plus_llm",
+      "llmEnhanced": true,
+      "schemaVersion": "functional-test-plan.v3",
+      "endpointsDetected": 4,
+      "uiRoutesDetected": 4,
+      "pagesAnalyzed": 4,
+      "message": "Generated from deep source analysis: 4 API endpoint(s), 4 UI route(s), 4 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+      "coverageAnalysis": {
+        "existingTestsAnalyzed": 0,
+        "coveredEndpoints": [],
+        "coveredFlows": [],
+        "flowGaps": [
+          "login",
+          "register",
+          "invalid_login",
+          "protected",
+          "status_400",
+          "status_401",
+          "status_403",
+          "status_422"
+        ],
+        "duplicateEndpointTestsSkipped": 0
+      },
+      "llmProvider": "groq",
+      "llmAddedTests": 8,
+      "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+    },
+    "tests": [
+      {
+        "name": "POST /api/users/register returns success (UserController)",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "POST",
+        "path": "/api/users/register",
+        "expectedStatus": 200,
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "POST /api/users/login returns success (UserController)",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "POST",
+        "path": "/api/users/login",
+        "expectedStatus": 200,
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "GET /api/users/profile/{email} returns success (UserController)",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/profile/{email}",
+        "expectedStatus": 200,
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "GET /api/users/colleagues/{email} returns success (UserController)",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/colleagues/{email}",
+        "expectedStatus": 200,
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "Spring Boot actuator health endpoint responds",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/actuator/health",
+        "expectedStatus": 200,
+        "source_file": "auto-configured",
+        "controller": "SpringBootActuator",
+        "already_covered": false
+      },
+      {
+        "name": "Spring Boot application context loads (com.example.registrationprofile)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/",
+        "expectedStatus": 200,
+        "source_file": "SpringBootApplication",
+        "controller": "com.example.registrationprofile",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: POST /api/users/register returns 2xx (UserController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/api/users/register",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: POST /api/users/login returns 2xx (UserController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/api/users/login",
+        "expectedStatus": 200,
+        "method": "POST",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: GET /api/users/profile/{email} returns 2xx (UserController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/api/users/profile/{email}",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "MockMVC: GET /api/users/colleagues/{email} returns 2xx (UserController)",
+        "tool": "MOCK_MVC",
+        "type": "mvc",
+        "path": "/api/users/colleagues/{email}",
+        "expectedStatus": 200,
+        "method": "GET",
+        "source_file": "UserController.java",
+        "controller": "UserController",
+        "already_covered": false
+      },
+      {
+        "name": "Get user profile with valid email",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/profile/johndoe@example.com",
+        "expectedStatus": 200
+      },
+      {
+        "name": "Get user profile with invalid email",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/profile/invalid",
+        "expectedStatus": 404
+      },
+      {
+        "name": "Get colleagues with valid email",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/colleagues/johndoe@example.com",
+        "expectedStatus": 200
+      },
+      {
+        "name": "Get colleagues with invalid email",
+        "tool": "REST_ASSURED",
+        "type": "api",
+        "method": "GET",
+        "path": "/api/users/colleagues/invalid",
+        "expectedStatus": 404
+      }
+    ]
+  },
+  "generatedFiles": [
+    "restassured/src/test/java/GeneratedRestAssuredFunctionalTest.java",
+    "restassured/pom.xml",
+    "mockmvc/GeneratedMockMvcFunctionalTest.java"
+  ],
+  "runtime": {
+    "status": "ready",
+    "executionMode": "external_validation",
+    "containerRequired": false,
+    "containerAvailable": true,
+    "containerBinary": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE",
+    "appStartCommand": "java -jar target/*.jar --server.port=50320",
+    "runnerCommands": [],
+    "baseUrl": "http://localhost:50320",
+    "containerBaseUrl": "http://host.docker.internal:50320",
+    "message": "External validation mode \u2014 the application will be built, started on a dynamic port, and real test runners will execute against the live app."
+  },
+  "execution": {
+    "status": "failed",
+    "message": "External validation (app server on http://localhost:50320): 7 tests run, 2 passed, 5 failed.",
+    "startup": {
+      "required": true,
+      "started": true,
+      "cmd": [
+        "java",
+        "--add-opens",
+        "java.base/java.lang=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.util=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.text=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.io=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.net=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.nio=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/sun.security.ssl=ALL-UNNAMED",
+        "-XX:+IgnoreUnrecognizedVMOptions",
+        "-jar",
+        "C:\\migrations\\migration_job_copies\\55e7be34621444b39a52195cb985ea93-original\\backend\\target\\registration-profile-0.0.1-SNAPSHOT.jar",
+        "--server.port=50320",
+        "--spring.datasource.driver-class-name=org.h2.Driver",
+        "--spring.datasource.url=jdbc:h2:mem:javaapex_test;DB_CLOSE_DELAY=-1;MODE=MySQL",
+        "--spring.datasource.initialization-mode=never",
+        "--spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
+        "--spring.jpa.hibernate.ddl-auto=update"
+      ],
+      "port": 50320,
+      "baseUrl": "http://localhost:50320",
+      "message": "Application started on dynamic port 50320."
+    },
+    "runners": [
+      {
+        "tool": "REST_ASSURED",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 13.47,
+        "output": "lter$filter.call(Unknown Source)\r\n\tat io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)\r\n\tat io.restassured.filter.FilterContext$next.call(Unknown Source)\r\n\tat io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.groovy:70)\r\n\tat io.restassured.filter.Filter$filter.call(Unknown Source)\r\n\tat org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)\r\n\tat io.restassured.filter.Filter$filter.call(Unknown Source)\r\n\tat io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)\r\n\tat io.restassured.filter.FilterContext$next.call(Unknown Source)\r\n\tat io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1704)\r\n\tat io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)\r\n\tat groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)\r\n\tat groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1334)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1089)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1008)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:791)\r\n\tat io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)\r\n\tat org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)\r\n\tat io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1710)\r\n\tat io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)\r\n\tat groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)\r\n\tat groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1334)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1089)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1008)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:791)\r\n\tat io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)\r\n\tat org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)\r\n\tat io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.groovy:176)\r\n\tat io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.groovy)\r\n\tat GeneratedRestAssuredFunctionalTest.testGetUserProfile(GeneratedRestAssuredFunctionalTest.java:115)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Errors: \r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testGetUserColleagues:144 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testGetUserProfile:115 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testLoginUserWithValidCredentials:72 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testRegisterUserWithInvalidEmail:55 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testRegisterUserWithValidData:23 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[INFO] \r\n[ERROR] Tests run: 7, Failures: 0, Errors: 5, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  10.541 s\r\n[INFO] Finished at: 2026-07-03T11:37:04+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-restassured-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\f454ee7a-6ab9-405e-81ec-c8113fd0113c\\tests-20260703-060508-259ac6a3\\.functional_tests\\restassured\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320",
+        "output_tail": "nt.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320",
+        "tests_run": 7,
+        "tests_passed": 2,
+        "tests_failed": 5,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 5.331,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------< com.example:registration-profile >------------------\r\n[INFO] Building registration-profile 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.2.0:resources (default-resources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] Copying 1 resource\r\n[INFO] Copying 0 resource\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:compile (default-compile) @ registration-profile ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.2.0:testResources (default-testResources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\55e7be34621444b39a52195cb985ea93-original\\backend\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ registration-profile ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- surefire:2.22.2:test (default-test) @ registration-profile ---\r\n[INFO] No tests to run.\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.988 s\r\n[INFO] Finished at: 2026-07-03T11:37:09+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project registration-profile: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": "] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.2.0:testResources (default-testResources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\55e7be34621444b39a52195cb985ea93-original\\backend\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ registration-profile ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- surefire:2.22.2:test (default-test) @ registration-profile ---\r\n[INFO] No tests to run.\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.988 s\r\n[INFO] Finished at: 2026-07-03T11:37:09+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project registration-profile: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No valid Java test classes found among existing files",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      }
+    ],
+    "tests_run": 7,
+    "tests_passed": 2,
+    "tests_failed": 5,
+    "execution_mode": "external_validation",
+    "base_url": "http://localhost:50320",
+    "server_type": "app"
+  },
+  "executionDetails": {
+    "status": "failed",
+    "tests_run": 7,
+    "tests_passed": 2,
+    "tests_failed": 5,
+    "message": "External validation (app server on http://localhost:50320): 7 tests run, 2 passed, 5 failed.",
+    "runners": [
+      {
+        "tool": "REST_ASSURED",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 13.47,
+        "output": "lter$filter.call(Unknown Source)\r\n\tat io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)\r\n\tat io.restassured.filter.FilterContext$next.call(Unknown Source)\r\n\tat io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.groovy:70)\r\n\tat io.restassured.filter.Filter$filter.call(Unknown Source)\r\n\tat org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:45)\r\n\tat io.restassured.filter.Filter$filter.call(Unknown Source)\r\n\tat io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.groovy:72)\r\n\tat io.restassured.filter.FilterContext$next.call(Unknown Source)\r\n\tat io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1704)\r\n\tat io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)\r\n\tat groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)\r\n\tat groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1334)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1089)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1008)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:791)\r\n\tat io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)\r\n\tat org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)\r\n\tat io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy:1710)\r\n\tat io.restassured.internal.RequestSpecificationImpl.this$2$applyPathParamsAndSendRequest(RequestSpecificationImpl.groovy)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.codehaus.groovy.reflection.CachedMethod.invoke(CachedMethod.java:343)\r\n\tat groovy.lang.MetaMethod.doMethodInvoke(MetaMethod.java:328)\r\n\tat groovy.lang.MetaClassImpl.doInvokeMethod(MetaClassImpl.java:1334)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1089)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:1008)\r\n\tat groovy.lang.MetaClassImpl.invokeMethod(MetaClassImpl.java:791)\r\n\tat io.restassured.internal.RequestSpecificationImpl.invokeMethod(RequestSpecificationImpl.groovy)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.call(PogoInterceptableSite.java:46)\r\n\tat org.codehaus.groovy.runtime.callsite.PogoInterceptableSite.callCurrent(PogoInterceptableSite.java:57)\r\n\tat org.codehaus.groovy.runtime.callsite.AbstractCallSite.callCurrent(AbstractCallSite.java:203)\r\n\tat io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.groovy:176)\r\n\tat io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.groovy)\r\n\tat GeneratedRestAssuredFunctionalTest.testGetUserProfile(GeneratedRestAssuredFunctionalTest.java:115)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\r\n[INFO] \r\n[INFO] Results:\r\n[INFO] \r\n[ERROR] Errors: \r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testGetUserColleagues:144 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testGetUserProfile:115 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testLoginUserWithValidCredentials:72 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testRegisterUserWithInvalidEmail:55 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[ERROR]   GeneratedRestAssuredFunctionalTest.testRegisterUserWithValidData:23 \ufffd FileNotFound src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\n[INFO] \r\n[ERROR] Tests run: 7, Failures: 0, Errors: 5, Skipped: 0\r\n[INFO] \r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  10.541 s\r\n[INFO] Finished at: 2026-07-03T11:37:04+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project javaapex-restassured-functional-tests: \r\n[ERROR] \r\n[ERROR] Please refer to C:\\migrations\\workspace_restores\\f454ee7a-6ab9-405e-81ec-c8113fd0113c\\tests-20260703-060508-259ac6a3\\.functional_tests\\restassured\\target\\surefire-reports for the individual test results.\r\n[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.\r\n[ERROR] -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320",
+        "output_tail": "nt.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:03 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: I/O exception (java.io.FileNotFoundException) caught when processing request to {}->http://localhost:50320: src\\test\\resources\\test-image.jpg (The system cannot find the path specified)\r\nJul 03, 2026 11:37:04 AM org.apache.http.impl.client.DefaultHttpClient tryExecute\r\nINFO: Retrying request to {}->http://localhost:50320",
+        "tests_run": 7,
+        "tests_passed": 2,
+        "tests_failed": 5,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC",
+        "cmd": [
+          "C:\\Users\\ST-Srikkanth\\Desktop\\apache maven\\apache-maven-3.9.14\\bin\\mvn.CMD",
+          "-Dtest=GeneratedMockMvcFunctionalTest",
+          "test"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "duration_sec": 5.331,
+        "output": "[INFO] Scanning for projects...\r\n[INFO] \r\n[INFO] ------------------< com.example:registration-profile >------------------\r\n[INFO] Building registration-profile 0.0.1-SNAPSHOT\r\n[INFO]   from pom.xml\r\n[INFO] --------------------------------[ jar ]---------------------------------\r\n[INFO] \r\n[INFO] --- resources:3.2.0:resources (default-resources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] Copying 1 resource\r\n[INFO] Copying 0 resource\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:compile (default-compile) @ registration-profile ---\r\n[INFO] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.2.0:testResources (default-testResources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\55e7be34621444b39a52195cb985ea93-original\\backend\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ registration-profile ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- surefire:2.22.2:test (default-test) @ registration-profile ---\r\n[INFO] No tests to run.\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.988 s\r\n[INFO] Finished at: 2026-07-03T11:37:09+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project registration-profile: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "output_tail": "] Nothing to compile - all classes are up to date\r\n[INFO] \r\n[INFO] --- resources:3.2.0:testResources (default-testResources) @ registration-profile ---\r\n[INFO] Using 'UTF-8' encoding to copy filtered resources.\r\n[INFO] Using 'UTF-8' encoding to copy filtered properties files.\r\n[INFO] skip non existing resourceDirectory C:\\migrations\\migration_job_copies\\55e7be34621444b39a52195cb985ea93-original\\backend\\src\\test\\resources\r\n[INFO] \r\n[INFO] --- compiler:3.10.1:testCompile (default-testCompile) @ registration-profile ---\r\n[INFO] No sources to compile\r\n[INFO] \r\n[INFO] --- surefire:2.22.2:test (default-test) @ registration-profile ---\r\n[INFO] No tests to run.\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] BUILD FAILURE\r\n[INFO] ------------------------------------------------------------------------\r\n[INFO] Total time:  2.988 s\r\n[INFO] Finished at: 2026-07-03T11:37:09+05:30\r\n[INFO] ------------------------------------------------------------------------\r\n[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.22.2:test (default-test) on project registration-profile: No tests were executed!  (Set -DfailIfNoTests=false to ignore this error.) -> [Help 1]\r\n[ERROR] \r\n[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.\r\n[ERROR] Re-run Maven using the -X switch to enable full debug logging.\r\n[ERROR] \r\n[ERROR] For more information about the errors and possible solutions, please read the following articles:\r\n[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0,
+        "executed": true,
+        "status": "failed"
+      },
+      {
+        "tool": "MOCK_MVC_EXISTING",
+        "status": "skipped",
+        "executed": false,
+        "message": "No valid Java test classes found among existing files",
+        "tests_run": 0,
+        "tests_passed": 0,
+        "tests_failed": 0
+      }
+    ]
+  }
+}

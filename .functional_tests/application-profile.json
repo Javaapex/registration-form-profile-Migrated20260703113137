@@ -1,0 +1,110 @@
+{
+  "applicationType": "SPRING_BOOT_REST_API",
+  "frameworkSignals": {
+    "springBoot": true,
+    "restController": true,
+    "mvcController": false,
+    "uiFramework": "REACT",
+    "hasUi": true,
+    "backendServesUi": false,
+    "frontendDecoupled": true,
+    "hasBackend": true,
+    "springBackend": true,
+    "nonSpringBackend": false,
+    "hasAuth": true,
+    "hasExistingTests": false,
+    "legacyEnterprise": false,
+    "openApiSpec": null,
+    "springBootPackage": "com.example.registrationprofile"
+  },
+  "recommendedFunctionalTools": [
+    "MOCK_MVC",
+    "REST_ASSURED"
+  ],
+  "eligibleFunctionalTools": [
+    "MOCK_MVC",
+    "REST_ASSURED"
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/api/users/register",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/login",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/profile/{email}",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "rest_api"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/colleagues/{email}",
+      "source_file": "UserController.java",
+      "controller": "UserController",
+      "route_type": "rest_api"
+    }
+  ],
+  "uiRoutes": [
+    {
+      "route": "/",
+      "source_file": "App.jsx",
+      "page_type": "spa_route",
+      "component": "Navigate"
+    },
+    {
+      "route": "/login",
+      "source_file": "App.jsx",
+      "page_type": "spa_route",
+      "component": "Login"
+    },
+    {
+      "route": "/profile",
+      "source_file": "App.jsx",
+      "page_type": "spa_route",
+      "component": "ProtectedRoute"
+    },
+    {
+      "route": "/register",
+      "source_file": "App.jsx",
+      "page_type": "spa_route",
+      "component": "Register"
+    }
+  ],
+  "runtime": {
+    "requiresServerStartup": true,
+    "defaultPort": 8080,
+    "allocatedPort": 50320,
+    "baseUrl": "http://localhost:50320"
+  },
+  "_existing_tests_for_validation": {
+    "MOCK_MVC": [
+      "src/test/java/com/example/registrationprofile/ApiResponseTest.java",
+      "src/test/java/com/example/registrationprofile/ApplicationTest.java",
+      "src/test/java/com/example/registrationprofile/LoginRequestTest.java",
+      "src/test/java/com/example/registrationprofile/MigrationSmokeTest.java",
+      "src/test/java/com/example/registrationprofile/UserProfileResponseTest.java",
+      "src/test/java/com/example/registrationprofile/UserServiceTest.java",
+      "src/test/java/com/example/registrationprofile/UserTest.java"
+    ]
+  },
+  "existingTestCoverage": {
+    "byTool": {
+      "MOCK_MVC": 7
+    },
+    "filesAnalyzed": 0,
+    "coveredEndpoints": [],
+    "coveredPaths": [],
+    "coveredFlows": []
+  }
+}
